@@ -1,0 +1,1704 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meta Jingalak School — Zamonaviy Dasturlash Akademiyasi</title>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(99, 102, 241, 0.35); border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(99, 102, 241, 0.65); }
+        .glass-card { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in { animation: fadeIn 0.3s ease-out forwards; }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+        .animate-shake { animation: shake 0.35s ease-in-out; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col">
+
+    <!-- Toast & Simulated SMS/Telegram Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- ==================== HEADER / NAVBAR ==================== -->
+    <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-900/85 glass-card">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+            <!-- Brand Logo -->
+            <button onclick="handleLogoClick()" class="flex items-center gap-3 text-left group focus:outline-none">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-tr from-indigo-600 via-purple-600 to-pink-500 flex items-center justify-center text-white shadow-lg shadow-indigo-500/30 group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-code-branch text-lg sm:text-xl"></i>
+                </div>
+                <div>
+                    <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400 bg-clip-text text-transparent block leading-none">
+                        Meta Jingalak
+                    </span>
+                    <span class="text-[11px] font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+                        IT & Coding School
+                    </span>
+                </div>
+            </button>
+
+            <!-- Landing Navigation Links -->
+            <nav id="landing-nav" class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600 dark:text-slate-300">
+                <a href="#directions" onclick="switchView('landing')" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Yo‘nalishlar</a>
+                <a href="#features" onclick="switchView('landing')" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Afzalliklar</a>
+                <a href="#auth-info" onclick="switchView('landing')" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Xavfsiz Kirish</a>
+            </nav>
+
+            <!-- Right Actions -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Logged-in User Pill -->
+                <div id="active-role-badge" class="hidden items-center gap-2 px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-200 dark:border-indigo-800 text-xs font-semibold text-indigo-700 dark:text-indigo-300">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span id="active-role-text">Tasdiqlangan</span>
+                </div>
+
+                <!-- Theme Toggle -->
+                <button onclick="toggleTheme()" aria-label="Mavzuni o'zgartirish" class="p-2.5 sm:p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                    <i id="theme-icon" class="fa-solid fa-moon text-sm sm:text-base"></i>
+                </button>
+
+                <!-- Auth Action Button -->
+                <button id="header-auth-btn" onclick="openLoginModal('teacher')" class="px-4 sm:px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-md shadow-indigo-600/25 transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-lock"></i>
+                    <span>Tizimga kirish</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT AREA ==================== -->
+    <main class="flex-1">
+
+        <!-- ========================================================= -->
+        <!-- 1. LANDING PAGE VIEW                                      -->
+        <!-- ========================================================= -->
+        <section id="view-landing" class="animate-fade-in">
+            <!-- Hero Section -->
+            <div class="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24">
+                <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-indigo-500/15 dark:bg-indigo-500/10 blur-3xl rounded-full pointer-events-none"></div>
+
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+                    <div class="text-center max-w-3xl mx-auto">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-950/80 border border-indigo-200/80 dark:border-indigo-800/80 text-indigo-700 dark:text-indigo-300 text-xs font-semibold mb-6">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            <span>2-bosqichli shaxsni tasdiqlash bilan himoyalangan ta'lim tizimi</span>
+                        </div>
+                        <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-tight text-slate-900 dark:text-white leading-tight mb-6">
+                            Noldan <span class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 bg-clip-text text-transparent">Senior Dasturchigacha</span> Bo‘lgan Yo‘l
+                        </h1>
+                        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 mb-8 leading-relaxed">
+                            Barcha zamonaviy dasturlash tillari yo‘nalishlari, shaxsiy login-parol hamda SMS/Telegram tasdiqlash kodi orqali kiriladigan o‘qituvchi va o‘quvchi kabinetlari.
+                        </p>
+
+                        <!-- Strict Login Entry Buttons (Opens Login + Password + Verification Modal) -->
+                        <div id="auth-info" class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+                            <button onclick="openLoginModal('teacher')" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm sm:text-base shadow-xl shadow-indigo-600/25 transition-all flex items-center justify-center gap-2.5">
+                                <i class="fa-solid fa-chalkboard-user"></i>
+                                <span>O‘qituvchi kabinetiga kirish</span>
+                            </button>
+                            <button onclick="openLoginModal('student')" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 font-semibold text-sm sm:text-base shadow-lg transition-all flex items-center justify-center gap-2.5">
+                                <i class="fa-solid fa-user-graduate text-indigo-600 dark:text-indigo-400"></i>
+                                <span>O‘quvchi kabinetiga kirish</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Academy Quick Metrics -->
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-14">
+                        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 text-center shadow-sm">
+                            <div class="text-2xl sm:text-3xl font-display font-extrabold text-indigo-600 dark:text-indigo-400">8+</div>
+                            <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Dasturlash yo‘nalishlari</div>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 text-center shadow-sm">
+                            <div class="text-2xl sm:text-3xl font-display font-extrabold text-emerald-600 dark:text-emerald-400">2FA</div>
+                            <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Shaxsni tasdiqlash himoyasi</div>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 text-center shadow-sm">
+                            <div class="text-2xl sm:text-3xl font-display font-extrabold text-purple-600 dark:text-purple-400">100%</div>
+                            <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Real vaqtda sinxronizatsiya</div>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 text-center shadow-sm">
+                            <div class="text-2xl sm:text-3xl font-display font-extrabold text-amber-500">450+</div>
+                            <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Faol o‘quvchilar</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- All Programming Directions Section -->
+            <div id="directions" class="py-12 sm:py-16 bg-slate-100/70 dark:bg-slate-900/40 border-y border-slate-200/70 dark:border-slate-800/70">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">O‘quv dasturlari</span>
+                            <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900 dark:text-white mt-1">
+                                Barcha Dasturlash Tillari Yo‘nalishlari
+                            </h2>
+                        </div>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 max-w-md">
+                            Har bir kurs amaliy loyihalar, kod tekshiruvi (code review) va portfolio tayyorlashni o‘z ichiga oladi.
+                        </p>
+                    </div>
+                    <div id="courses-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+                </div>
+            </div>
+
+            <!-- Platform Features -->
+            <div id="features" class="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900 dark:text-white">
+                        Nega aynan Meta Jingalak School?
+                    </h2>
+                    <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-2">
+                        O‘quv jarayonini xavfsiz, shaffof va samarali boshqarish uchun maxsus raqamli ekotizim.
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-user-shield"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg mb-2">Login, Parol va Tasdiqlash Kodi</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Har bir o‘qituvchi va o‘quvchi o‘z shaxsiy login-paroli hamda 4 xonali bir martalik tasdiqlash kodi orqali kabinetga kiradi.
+                        </p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-check-double"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg mb-2">Shaffof Davomat va To‘lov</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            O‘qituvchi dars davomatini va oylik to‘lov holatini (yashil/qizil) belgilaydi, o‘quvchi esa o‘z kabinetida barchasini ko‘radi.
+                        </p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="w-12 h-12 rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-600 dark:text-amber-400 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-trophy"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg mb-2">XP Reyting va Uy Vazifalar</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Darslardagi faollik uchun +XP/-XP ballar va guruhlar kesimida uyga vazifalar real vaqtda yangilanadi.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 2. TEACHER DASHBOARD VIEW (O'QITUVCHI PANELI)             -->
+        <!-- ========================================================= -->
+        <section id="view-teacher" class="hidden animate-fade-in py-6 sm:py-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Top Welcome Banner -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 p-5 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-700 text-white shadow-lg">
+                <div>
+                    <div class="flex items-center gap-2 text-indigo-100 text-xs font-semibold uppercase tracking-wider">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>Tasdiqlangan O‘qituvchi Kabineti</span>
+                    </div>
+                    <h1 id="teacher-welcome-name" class="font-display font-bold text-xl sm:text-2xl mt-1">Xush kelibsiz, Ustoz!</h1>
+                    <p class="text-xs sm:text-sm text-indigo-100 mt-0.5">
+                        Mutaxassislik: <span id="teacher-specialty" class="font-semibold">Senior Mentor</span> • Bugun: <span id="teacher-current-date"></span>
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="openAddStudentModal()" class="px-4 py-2.5 rounded-xl bg-white text-indigo-700 hover:bg-indigo-50 text-xs sm:text-sm font-bold shadow transition-colors flex items-center gap-2">
+                        <i class="fa-solid fa-user-plus"></i>
+                        <span>Yangi o‘quvchi (+Login/Parol)</span>
+                    </button>
+                    <button onclick="logoutUser()" class="px-4 py-2.5 rounded-xl bg-rose-500/90 hover:bg-rose-600 text-white text-xs sm:text-sm font-semibold transition-colors flex items-center gap-2">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span>Chiqish</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Statistics Cards -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400">Jami o‘quvchilar</span>
+                        <span class="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                            <i class="fa-solid fa-users"></i>
+                        </span>
+                    </div>
+                    <div id="stat-total-students" class="text-2xl sm:text-3xl font-display font-extrabold mt-2">0</div>
+                    <p class="text-xs text-slate-400 mt-1">Barcha faol guruhlar bo‘yicha</p>
+                </div>
+
+                <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400">Bugungi davomat</span>
+                        <span class="w-9 h-9 rounded-xl bg-sky-50 dark:bg-sky-950 text-sky-600 dark:text-sky-400 flex items-center justify-center">
+                            <i class="fa-solid fa-clipboard-user"></i>
+                        </span>
+                    </div>
+                    <div id="stat-attendance-rate" class="text-2xl sm:text-3xl font-display font-extrabold text-sky-600 dark:text-sky-400 mt-2">0%</div>
+                    <p id="stat-attendance-detail" class="text-xs text-slate-400 mt-1">0 keldi / 0 kelmadi</p>
+                </div>
+
+                <!-- Paid Count (Green) -->
+                <div class="p-4 sm:p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs sm:text-sm font-semibold text-emerald-800 dark:text-emerald-300">To‘lov qilganlar</span>
+                        <span class="w-9 h-9 rounded-xl bg-emerald-500 text-white flex items-center justify-center shadow-sm shadow-emerald-500/30">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </span>
+                    </div>
+                    <div id="stat-paid-count" class="text-2xl sm:text-3xl font-display font-extrabold text-emerald-600 dark:text-emerald-400 mt-2">0</div>
+                    <p class="text-xs text-emerald-700/80 dark:text-emerald-400/80 mt-1">Oylik to‘lov tasdiqlangan</p>
+                </div>
+
+                <!-- Unpaid Count (Red) -->
+                <div class="p-4 sm:p-5 rounded-2xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/70 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs sm:text-sm font-semibold text-rose-800 dark:text-rose-300">To‘lov qilmaganlar</span>
+                        <span class="w-9 h-9 rounded-xl bg-rose-500 text-white flex items-center justify-center shadow-sm shadow-rose-500/30">
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                        </span>
+                    </div>
+                    <div id="stat-unpaid-count" class="text-2xl sm:text-3xl font-display font-extrabold text-rose-600 dark:text-rose-400 mt-2">0</div>
+                    <p class="text-xs text-rose-700/80 dark:text-rose-400/80 mt-1">Qarzdorlik mavjud</p>
+                </div>
+            </div>
+
+            <!-- Main Workspace Grid -->
+            <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+                <!-- Students Management Column -->
+                <div class="xl:col-span-2 space-y-4">
+                    <!-- Filter & Search Bar -->
+                    <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row gap-3 justify-between">
+                        <div class="relative flex-1">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                            <input type="text" id="teacher-search-input" oninput="renderTeacherStudents()" placeholder="Ism yoki login bo‘yicha qidirish..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <select id="teacher-group-filter" onchange="renderTeacherStudents()" class="w-full sm:w-auto px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <option value="ALL">Barcha guruhlar</option>
+                                <option value="Frontend-01">Frontend-01 (JS/React)</option>
+                                <option value="Python-02">Python-02 (Backend/AI)</option>
+                                <option value="Mobile-03">Mobile-03 (Flutter)</option>
+                                <option value="Java/C++-04">Java/C++-04</option>
+                            </select>
+                            <select id="teacher-payment-filter" onchange="renderTeacherStudents()" class="w-full sm:w-auto px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <option value="ALL">Barcha to‘lovlar</option>
+                                <option value="PAID">To‘laganlar (Yashil)</option>
+                                <option value="UNPAID">To‘lamaganlar (Qizil)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Students List Container -->
+                    <div id="teacher-students-list" class="space-y-3"></div>
+                </div>
+
+                <!-- Right Sidebar: Give Homework & History -->
+                <div class="space-y-6">
+                    <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="flex items-center gap-2.5 mb-4">
+                            <div class="w-9 h-9 rounded-xl bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                                <i class="fa-solid fa-book-open-reader"></i>
+                            </div>
+                            <div>
+                                <h2 class="font-display font-bold text-base">Uyga vazifa berish</h2>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">O‘quvchi kabinetida darhol ko‘rinadi</p>
+                            </div>
+                        </div>
+
+                        <form onsubmit="handleAddHomework(event)" class="space-y-3.5">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Guruhni tanlang</label>
+                                <select id="hw-group" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                    <option value="Frontend-01">Frontend-01 (JS/React)</option>
+                                    <option value="Python-02">Python-02 (Backend/AI)</option>
+                                    <option value="Mobile-03">Mobile-03 (Flutter)</option>
+                                    <option value="Java/C++-04">Java/C++-04</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Vazifa mavzusi</label>
+                                <input type="text" id="hw-title" required placeholder="Masalan: Array metodlari va DOM amaliyoti" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Topshiriq tavsifi</label>
+                                <textarea id="hw-desc" rows="3" required placeholder="Vazifa shartlari va GitHub havola yuklash tartibi..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Topshirish muddati (Deadline)</label>
+                                <input type="date" id="hw-deadline" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                            <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-md shadow-indigo-600/20 transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>Vazifani yuborish</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <h3 class="font-display font-bold text-sm uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">
+                            Berilgan vazifalar ro‘yxati
+                        </h3>
+                        <div id="teacher-hw-list" class="space-y-3 max-h-72 overflow-y-auto pr-1"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 3. STUDENT DASHBOARD VIEW (O'QUVCHI PANELI)               -->
+        <!-- ========================================================= -->
+        <section id="view-student" class="hidden animate-fade-in py-6 sm:py-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Authenticated Session Info Banner -->
+            <div class="mb-6 p-4 rounded-2xl bg-emerald-50/90 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 text-xs sm:text-sm text-emerald-900 dark:text-emerald-200">
+                    <i class="fa-solid fa-circle-check text-emerald-600 dark:text-emerald-400 text-base"></i>
+                    <span>Shaxsiy kabinet tasdiqlangan: <strong id="stu-session-login">@login</strong> sifatida tizimga kirilgan.</span>
+                </div>
+                <button onclick="logoutUser()" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold whitespace-nowrap self-start sm:self-auto flex items-center gap-1.5">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Kabinetdan chiqish</span>
+                </button>
+            </div>
+
+            <!-- Top Row: Profile Card + Payment Status + Attendance Status -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+                <!-- Personal Profile Card -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                    <div class="flex items-start gap-4">
+                        <div id="stu-avatar" class="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white font-display font-extrabold text-2xl flex items-center justify-center shrink-0 shadow-lg">
+                            X
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center gap-2 mb-1">
+                                <span id="stu-group-badge" class="inline-block px-2.5 py-0.5 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 text-xs font-bold">
+                                    Frontend-01
+                                </span>
+                                <span id="stu-login-tag" class="text-[11px] font-mono text-slate-400">@xayrullo</span>
+                            </div>
+                            <h1 id="stu-name" class="font-display font-bold text-xl text-slate-900 dark:text-white truncate">
+                                Ism Familiya
+                            </h1>
+                            <p id="stu-direction" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+                                Frontend Dasturlash
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 grid grid-cols-2 gap-3 text-xs">
+                        <div>
+                            <span class="text-slate-400 block">Mentor:</span>
+                            <span id="stu-mentor-name" class="font-semibold text-slate-700 dark:text-slate-200">Ustoz Ali</span>
+                        </div>
+                        <div>
+                            <span class="text-slate-400 block">Reyting (XP):</span>
+                            <span id="stu-xp" class="font-bold text-amber-500 text-sm">0 XP</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Monthly Payment Status Card (Dynamic Green or Red) -->
+                <div id="stu-payment-card" class="p-6 rounded-2xl border shadow-sm flex flex-col justify-between transition-colors">
+                    <div class="flex items-start justify-between gap-3">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider opacity-80">Oylik to‘lov holati</span>
+                            <h2 id="stu-payment-title" class="font-display font-extrabold text-2xl mt-1">
+                                To‘langan
+                            </h2>
+                        </div>
+                        <div id="stu-payment-icon" class="w-12 h-12 rounded-2xl flex items-center justify-center text-xl shrink-0">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <p id="stu-payment-desc" class="text-xs sm:text-sm opacity-90">
+                            Joriy oy uchun kurs to‘lovi muvaffaqiyatli amalga oshirilgan.
+                        </p>
+                        <div class="mt-3 inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-xl bg-white/60 dark:bg-slate-950/40">
+                            <i class="fa-solid fa-calendar-check"></i>
+                            <span>Tarif: 850 000 so‘m / oy</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Attendance Card -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Davomat ko‘rsatkichi</span>
+                            <div class="flex items-baseline gap-2 mt-1">
+                                <span id="stu-att-percent" class="font-display font-extrabold text-3xl text-slate-900 dark:text-white">92%</span>
+                                <span id="stu-today-att-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">Bugun: Keldi</span>
+                            </div>
+                        </div>
+                        <div class="w-11 h-11 rounded-2xl bg-sky-50 dark:bg-sky-950 text-sky-600 dark:text-sky-400 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-user-check"></i>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <div class="text-xs text-slate-500 dark:text-slate-400 mb-2">So‘nggi darslar davomati:</div>
+                        <div id="stu-att-history" class="flex items-center gap-1.5 flex-wrap"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Second Row: Progress Tracker & Class Schedule -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+                <div class="lg:col-span-2 p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex items-center justify-between mb-5">
+                        <div>
+                            <h2 class="font-display font-bold text-lg">O‘sish va O‘zlashtirish Natijalari</h2>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Yo‘nalish bo‘yicha modullar progressi</p>
+                        </div>
+                        <span id="stu-overall-progress-badge" class="px-3 py-1 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 font-bold text-xs">
+                            Umumiy: 68%
+                        </span>
+                    </div>
+                    <div id="stu-modules-progress" class="space-y-4"></div>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex items-center gap-2.5 mb-4">
+                        <div class="w-9 h-9 rounded-xl bg-purple-100 dark:bg-purple-950 text-purple-600 dark:text-purple-400 flex items-center justify-center">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                        <div>
+                            <h2 class="font-display font-bold text-lg">Dars Jadvali</h2>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Haftalik mashg‘ulotlar vaqti</p>
+                        </div>
+                    </div>
+                    <div id="stu-schedule-list" class="space-y-3"></div>
+                </div>
+            </div>
+
+            <!-- Third Row: Homeworks & Study Materials -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h2 class="font-display font-bold text-lg">Berilgan Uy Vazifalari</h2>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Vazifani bajargach holatini belgilang</p>
+                        </div>
+                        <span id="stu-hw-count" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold">0 ta vazifa</span>
+                    </div>
+                    <div id="stu-homeworks-list" class="space-y-3"></div>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <h2 class="font-display font-bold text-lg mb-1">O‘quv Materiallari</h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Qo‘llanmalar, cheat-sheet va video darslar</p>
+                    <div id="stu-materials-list" class="space-y-3"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="border-t border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900/60 py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            <div class="flex items-center gap-2 font-semibold text-slate-700 dark:text-slate-200">
+                <i class="fa-solid fa-code-branch text-indigo-600"></i>
+                <span>Meta Jingalak School © 2026</span>
+            </div>
+            <p class="text-center sm:text-right">Toshkent sh., IT Park hududi • Tel: +998 (90) 123-45-67</p>
+        </div>
+    </footer>
+
+    <!-- ==================== 2-STEP STRICT LOGIN + IDENTITY VERIFICATION MODAL ==================== -->
+    <div id="login-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm overflow-y-auto">
+        <div id="login-modal-card" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl animate-fade-in relative my-auto">
+            <button onclick="closeLoginModal()" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-white flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- STEP 1: LOGIN & PASSWORD -->
+            <div id="auth-step-1">
+                <div class="text-center mb-5">
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center text-xl mx-auto mb-3 shadow-lg shadow-indigo-600/30">
+                        <i class="fa-solid fa-user-lock"></i>
+                    </div>
+                    <h2 class="font-display font-bold text-2xl">Tizimga kirish</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">1-bosqich: Login va parolingizni kiriting</p>
+                </div>
+
+                <!-- Role Tabs -->
+                <div class="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-slate-100 dark:bg-slate-800 mb-4">
+                    <button type="button" id="tab-role-teacher" onclick="selectLoginTab('teacher')" class="py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition-all">
+                        <i class="fa-solid fa-chalkboard-user mr-1.5"></i>O‘qituvchi
+                    </button>
+                    <button type="button" id="tab-role-student" onclick="selectLoginTab('student')" class="py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-400 transition-all">
+                        <i class="fa-solid fa-user-graduate mr-1.5"></i>O‘quvchi
+                    </button>
+                </div>
+
+                <!-- Error Alert Box -->
+                <div id="login-error-box" class="hidden mb-4 p-3 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs font-semibold flex items-center gap-2">
+                    <i class="fa-solid fa-circle-exclamation text-sm shrink-0"></i>
+                    <span id="login-error-text">Login yoki parol noto‘g‘ri!</span>
+                </div>
+
+                <form onsubmit="handleStep1Submit(event)" class="space-y-3.5">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Login (foydalanuvchi nomi)</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                            <input type="text" id="login-username" autocomplete="off" required placeholder="Loginni kiriting..." class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Parol</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-key absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                            <input type="password" id="login-password" required placeholder="Parolni kiriting..." class="w-full pl-9 pr-10 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <button type="button" onclick="togglePasswordVisibility()" aria-label="Parolni ko'rsatish" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1">
+                                <i id="password-eye-icon" class="fa-solid fa-eye text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-lg shadow-indigo-600/25 transition-all flex items-center justify-center gap-2">
+                        <span>Davom etish (Shaxsni tasdiqlash)</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </form>
+
+                <!-- Demo Credentials Reference Box (Dynamic based on Teacher/Student tab) -->
+                <div class="mt-5 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                            <i class="fa-solid fa-circle-info text-indigo-500 mr-1"></i>Mavjud login va parollar:
+                        </span>
+                        <span class="text-[10px] text-slate-400">Bosib to‘ldiring</span>
+                    </div>
+                    <div id="demo-credentials-list" class="space-y-1.5 max-h-36 overflow-y-auto pr-1 text-xs"></div>
+                </div>
+            </div>
+
+            <!-- STEP 2: IDENTITY VERIFICATION (4-DIGIT SMS / TELEGRAM CODE) -->
+            <div id="auth-step-2" class="hidden animate-fade-in">
+                <div class="text-center mb-5">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center text-xl mx-auto mb-3 shadow-lg shadow-emerald-600/30">
+                        <i class="fa-solid fa-shield-check"></i>
+                    </div>
+                    <h2 class="font-display font-bold text-xl sm:text-2xl">Shaxsni tasdiqlash</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+                        <strong id="verify-user-fullname" class="text-slate-800 dark:text-slate-200">Foydalanuvchi</strong>, Telegram/SMS orqali yuborilgan 4 xonali tasdiqlash kodini kiriting:
+                    </p>
+                </div>
+
+                <!-- Simulated Telegram/SMS Code Hint Card -->
+                <div class="mb-4 p-3 rounded-xl bg-sky-50 dark:bg-sky-950/60 border border-sky-200 dark:border-sky-800 flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <i class="fa-brands fa-telegram text-sky-500 text-xl"></i>
+                        <div class="text-xs">
+                            <span class="text-slate-500 dark:text-slate-400 block">Sizning tasdiqlash kodingiz:</span>
+                            <span id="simulated-otp-display" class="font-mono font-extrabold text-base tracking-widest text-sky-700 dark:text-sky-300">0000</span>
+                        </div>
+                    </div>
+                    <button type="button" onclick="regenerateOtpCode()" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-sky-200 dark:border-sky-700 text-[11px] font-bold text-sky-600 dark:text-sky-400 hover:bg-sky-100">
+                        <i class="fa-solid fa-rotate mr-1"></i>Yangi kod
+                    </button>
+                </div>
+
+                <div id="verify-error-box" class="hidden mb-4 p-3 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs font-semibold flex items-center gap-2">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <span>Tasdiqlash kodi noto‘g‘ri! Qaytadan urinib ko‘ring.</span>
+                </div>
+
+                <form onsubmit="handleStep2Verify(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-center text-slate-600 dark:text-slate-300 mb-2">4 xonali xavfsizlik kodi</label>
+                        <input type="text" id="otp-code-input" maxlength="4" inputmode="numeric" pattern="[0-9]{4}" required placeholder="• • • •" class="w-full py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 text-center font-mono font-extrabold text-2xl tracking-[0.6em] focus:outline-none focus:border-emerald-500">
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="backToStep1()" class="w-1/3 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-semibold text-xs sm:text-sm transition-colors">
+                            <i class="fa-solid fa-arrow-left mr-1"></i>Orqaga
+                        </button>
+                        <button type="submit" class="w-2/3 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-lg shadow-emerald-600/25 transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-check-double"></i>
+                            <span>Tasdiqlash va kirish</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ADD STUDENT MODAL (WITH LOGIN & PASSWORD) ==================== -->
+    <div id="add-student-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl animate-fade-in relative">
+            <button onclick="closeAddStudentModal()" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h2 class="font-display font-bold text-xl mb-1">Yangi o‘quvchi qo‘shish</h2>
+            <p class="text-xs text-slate-500 mb-4">O‘quvchi uchun shaxsiy login va parol belgilang</p>
+
+            <form onsubmit="handleAddStudent(event)" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-semibold mb-1">O‘quvchi F.I.Sh.</label>
+                    <input type="text" id="new-stu-name" required placeholder="Masalan: Davronbek Usmonov" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold mb-1">Shaxsiy Login</label>
+                        <input type="text" id="new-stu-login" required placeholder="davronbek" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-mono">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1">Shaxsiy Parol</label>
+                        <input type="text" id="new-stu-password" required value="12345" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-mono">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1">Guruh va Yo‘nalish</label>
+                    <select id="new-stu-group" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                        <option value="Frontend-01|Frontend (HTML, CSS, JS, React)">Frontend-01 (JS/React)</option>
+                        <option value="Python-02|Backend (Python, Django, AI)">Python-02 (Backend/AI)</option>
+                        <option value="Mobile-03|Mobile (Flutter, Dart)">Mobile-03 (Flutter)</option>
+                        <option value="Java/C++-04|Java & C++ Algoritmlar">Java/C++-04</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1">Oylik to‘lov holati</label>
+                    <select id="new-stu-paid" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                        <option value="true">To‘langan (Yashil)</option>
+                        <option value="false">To‘lanmagan (Qizil)</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm">
+                    Saqlash va ro‘yxatga qo‘shish
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // 1. ALL PROGRAMMING DIRECTIONS DATA
+        const programmingDirections = [
+            {
+                title: "Frontend Dasturlash",
+                stack: "HTML5, CSS3, Tailwind, JavaScript, React",
+                duration: "6 oy",
+                level: "Boshlang‘ichdan",
+                icon: "fa-brands fa-react",
+                color: "from-sky-500 to-indigo-600",
+                desc: "Zamonaviy veb-saytlar, SPA ilovalar va chiroyli foydalanuvchi interfeyslarini yaratish."
+            },
+            {
+                title: "Python & Backend",
+                stack: "Python, Django, Node.js, PHP, PostgreSQL",
+                duration: "7 oy",
+                level: "Boshlang‘ichdan",
+                icon: "fa-brands fa-python",
+                color: "from-emerald-500 to-teal-600",
+                desc: "Kuchli server arxitekturasi, REST API, ma'lumotlar bazasi va Telegram botlar yaratish."
+            },
+            {
+                title: "Mobile Dasturlash",
+                stack: "Flutter, Dart, Kotlin, Swift, Firebase",
+                duration: "6 oy",
+                level: "Boshlang‘ichdan",
+                icon: "fa-solid fa-mobile-screen-button",
+                color: "from-blue-500 to-cyan-500",
+                desc: "Android va iOS qurilmalari uchun bir vaqtda ishlovchi tezkor mobil ilovalar ishlab chiqish."
+            },
+            {
+                title: "C++ va C# (.NET)",
+                stack: "C++17/20, C#, .NET Core, Algoritmlar",
+                duration: "6 oy",
+                level: "Fundamental",
+                icon: "fa-solid fa-microchip",
+                color: "from-indigo-600 to-violet-700",
+                desc: "Sport dasturlash, algoritmik fikrlash, yuqori unumli tizimlar va korporativ dasturlar."
+            },
+            {
+                title: "Java Enterprise",
+                stack: "Java Core, Spring Boot, Microservices",
+                duration: "8 oy",
+                level: "Boshlang‘ichdan",
+                icon: "fa-brands fa-java",
+                color: "from-orange-500 to-red-600",
+                desc: "Bank tizimlari, yirik korporativ platformalar va yuqori yuklamali backend servislar."
+            },
+            {
+                title: "Go (Golang) & Cloud",
+                stack: "Go, Docker, Kubernetes, gRPC, Redis",
+                duration: "5 oy",
+                level: "O‘rta daraja",
+                icon: "fa-solid fa-server",
+                color: "from-cyan-500 to-blue-600",
+                desc: "Bulutli texnologiyalar va mikroservislar uchun eng tezkor zamonaviy dasturlash tili."
+            },
+            {
+                title: "Data Science & AI",
+                stack: "Python, Pandas, PyTorch, LLM, OpenAI",
+                duration: "8 oy",
+                level: "Boshlang‘ichdan",
+                icon: "fa-solid fa-brain",
+                color: "from-purple-600 to-pink-600",
+                desc: "Sun’iy intellekt modellari, mashinaviy o‘rganish (ML) va katta ma’lumotlar tahlili."
+            },
+            {
+                title: "Kiberxavfsizlik",
+                stack: "Linux, Network, Pentesting, Web Security",
+                duration: "6 oy",
+                level: "Boshlang‘ichdan",
+                icon: "fa-solid fa-shield-halved",
+                color: "from-rose-600 to-slate-800",
+                desc: "Axborot tizimlarini himoyalash, zaifliklarni aniqlash va tarmoq xavfsizligi asoslari."
+            }
+        ];
+
+        // 2. INITIAL STATE WITH TEACHER & STUDENT CREDENTIALS
+        const defaultState = {
+            teachers: [
+                {
+                    id: "t1",
+                    name: "Ustoz Ali Valiyev",
+                    login: "ustoz_ali",
+                    password: "meta2026",
+                    specialty: "Full-Stack & JavaScript Mentor"
+                },
+                {
+                    id: "t2",
+                    name: "Ustoz Malika Karimova",
+                    login: "ustoz_malika",
+                    password: "code2026",
+                    specialty: "Python, AI & Backend Mentor"
+                }
+            ],
+            students: [
+                {
+                    id: 1,
+                    name: "Xayrullo Karimov",
+                    login: "xayrullo",
+                    password: "12345",
+                    group: "Frontend-01",
+                    direction: "Frontend (HTML, CSS, JS, React)",
+                    mentor: "Ustoz Ali Valiyev",
+                    attendance: "keldi",
+                    paid: true,
+                    xp: 1240,
+                    attendanceRate: 96,
+                    history: ["keldi", "keldi", "keldi", "sababli", "keldi", "keldi"],
+                    modules: [
+                        { name: "HTML5 & CSS3 / Tailwind", progress: 100 },
+                        { name: "JavaScript ES6+ & DOM", progress: 78 },
+                        { name: "React & State Management", progress: 25 }
+                    ]
+                },
+                {
+                    id: 2,
+                    name: "Madina Rustamova",
+                    login: "madina",
+                    password: "12345",
+                    group: "Python-02",
+                    direction: "Backend (Python, Django, AI)",
+                    mentor: "Ustoz Malika Karimova",
+                    attendance: "keldi",
+                    paid: false,
+                    xp: 1410,
+                    attendanceRate: 92,
+                    history: ["keldi", "keldi", "kelmadi", "keldi", "keldi", "keldi"],
+                    modules: [
+                        { name: "Python Asoslari & OOP", progress: 100 },
+                        { name: "PostgreSQL & Django REST", progress: 65 },
+                        { name: "AI & Telegram Botlar", progress: 30 }
+                    ]
+                },
+                {
+                    id: 3,
+                    name: "Jasur Tursunov",
+                    login: "jasur",
+                    password: "12345",
+                    group: "Frontend-01",
+                    direction: "Frontend (HTML, CSS, JS, React)",
+                    mentor: "Ustoz Ali Valiyev",
+                    attendance: "sababli",
+                    paid: false,
+                    xp: 980,
+                    attendanceRate: 85,
+                    history: ["keldi", "sababli", "keldi", "keldi", "kelmadi", "sababli"],
+                    modules: [
+                        { name: "HTML5 & CSS3 / Tailwind", progress: 100 },
+                        { name: "JavaScript ES6+ & DOM", progress: 55 },
+                        { name: "React & State Management", progress: 10 }
+                    ]
+                },
+                {
+                    id: 4,
+                    name: "Sevinch Norboyeva",
+                    login: "sevinch",
+                    password: "12345",
+                    group: "Mobile-03",
+                    direction: "Mobile (Flutter, Dart)",
+                    mentor: "Ustoz Ali Valiyev",
+                    attendance: "keldi",
+                    paid: true,
+                    xp: 1560,
+                    attendanceRate: 98,
+                    history: ["keldi", "keldi", "keldi", "keldi", "keldi", "keldi"],
+                    modules: [
+                        { name: "Dart Dasturlash Tili", progress: 100 },
+                        { name: "Flutter UI & Animatsiyalar", progress: 85 },
+                        { name: "Firebase & API Integratsiya", progress: 50 }
+                    ]
+                },
+                {
+                    id: 5,
+                    name: "Bekzod Qodirov",
+                    login: "bekzod",
+                    password: "12345",
+                    group: "Java/C++-04",
+                    direction: "Java & C++ Algoritmlar",
+                    mentor: "Ustoz Malika Karimova",
+                    attendance: "kelmadi",
+                    paid: true,
+                    xp: 1120,
+                    attendanceRate: 88,
+                    history: ["keldi", "keldi", "kelmadi", "keldi", "keldi", "kelmadi"],
+                    modules: [
+                        { name: "C++ Sintaksis & Xotira", progress: 100 },
+                        { name: "Ma'lumotlar tuzilmasi (DSA)", progress: 70 },
+                        { name: "Java Spring Boot Asoslari", progress: 35 }
+                    ]
+                },
+                {
+                    id: 6,
+                    name: "Nilufar Ergashova",
+                    login: "nilufar",
+                    password: "12345",
+                    group: "Python-02",
+                    direction: "Backend (Python, Django, AI)",
+                    mentor: "Ustoz Malika Karimova",
+                    attendance: "keldi",
+                    paid: true,
+                    xp: 1320,
+                    attendanceRate: 94,
+                    history: ["keldi", "keldi", "keldi", "keldi", "sababli", "keldi"],
+                    modules: [
+                        { name: "Python Asoslari & OOP", progress: 100 },
+                        { name: "PostgreSQL & Django REST", progress: 72 },
+                        { name: "AI & Telegram Botlar", progress: 40 }
+                    ]
+                }
+            ],
+            homeworks: [
+                {
+                    id: 101,
+                    group: "Frontend-01",
+                    title: "Interaktiv Todo va Filter ilovasi",
+                    desc: "JavaScript array metodlari (filter, map, reduce) yordamida vazifalar ro‘yxatini yarating va LocalStorage ga ulang.",
+                    deadline: "2026-12-06",
+                    completedBy: []
+                },
+                {
+                    id: 102,
+                    group: "Python-02",
+                    title: "Django REST API — Kutubxona tizimi",
+                    desc: "Kitoblar va mualliflar uchun CRUD endpointlar yarating hamda Swagger hujjatini ulang.",
+                    deadline: "2026-12-07",
+                    completedBy: [6]
+                },
+                {
+                    id: 103,
+                    group: "Mobile-03",
+                    title: "Flutter E-Commerce UI ekrani",
+                    desc: "Mahsulotlar katalogi, savatcha va dark/light rejimli mobil interfeysni yig‘ing.",
+                    deadline: "2026-12-08",
+                    completedBy: [4]
+                },
+                {
+                    id: 104,
+                    group: "Java/C++-04",
+                    title: "Binary Search va Graph algoritmlari",
+                    desc: "C++ da Dijkstra algoritmini yozing va vaqt murakkabligini tahlil qiling.",
+                    deadline: "2026-12-09",
+                    completedBy: []
+                }
+            ]
+        };
+
+        // Load state safely (ensuring teachers array always exists)
+        let savedRaw = JSON.parse(localStorage.getItem('meta_jingalak_v2'));
+        let appState = (savedRaw && savedRaw.teachers && savedRaw.students) ? savedRaw : defaultState;
+
+        // Current Authenticated Session (null until verified)
+        let currentSession = null; // { role: 'teacher' | 'student', user: Object }
+        let pendingAuth = null;    // { role: 'teacher' | 'student', user: Object, otp: '1234' }
+        let selectedLoginRole = 'teacher';
+
+        function saveState() {
+            localStorage.setItem('meta_jingalak_v2', JSON.stringify(appState));
+        }
+
+        // 3. THEME MANAGEMENT
+        function initTheme() {
+            const savedTheme = localStorage.getItem('meta_jingalak_theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                document.documentElement.classList.add('dark');
+                document.getElementById('theme-icon').className = 'fa-solid fa-sun text-amber-400';
+            } else {
+                document.documentElement.classList.remove('dark');
+                document.getElementById('theme-icon').className = 'fa-solid fa-moon';
+            }
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const icon = document.getElementById('theme-icon');
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                localStorage.setItem('meta_jingalak_theme', 'light');
+                icon.className = 'fa-solid fa-moon';
+            } else {
+                html.classList.add('dark');
+                localStorage.setItem('meta_jingalak_theme', 'dark');
+                icon.className = 'fa-solid fa-sun text-amber-400';
+            }
+        }
+
+        // 4. TOAST & SMS NOTIFICATION HELPER
+        function showToast(message, type = 'success', duration = 3200) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-emerald-600 text-white',
+                danger: 'bg-rose-600 text-white',
+                info: 'bg-indigo-600 text-white',
+                sms: 'bg-slate-900 dark:bg-sky-950 text-white border border-sky-500/50'
+            };
+            const icons = {
+                success: 'fa-circle-check',
+                danger: 'fa-circle-exclamation',
+                info: 'fa-circle-info',
+                sms: 'fa-brands fa-telegram text-sky-400'
+            };
+            toast.className = `${colors[type]} px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-xs sm:text-sm font-semibold animate-fade-in pointer-events-auto`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type]} text-base shrink-0"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(8px)';
+                toast.style.transition = 'all 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, duration);
+        }
+
+        // 5. STRICT AUTHENTICATION & 2-STEP VERIFICATION
+        function handleLogoClick() {
+            if (currentSession) {
+                switchView(currentSession.role);
+            } else {
+                switchView('landing');
+            }
+        }
+
+        function switchView(viewName) {
+            // Security Guard: Prevent unauthenticated access to dashboards
+            if ((viewName === 'teacher' || viewName === 'student') && (!currentSession || currentSession.role !== viewName)) {
+                openLoginModal(viewName);
+                return;
+            }
+
+            document.getElementById('view-landing').classList.add('hidden');
+            document.getElementById('view-teacher').classList.add('hidden');
+            document.getElementById('view-student').classList.add('hidden');
+            document.getElementById(`view-${viewName}`).classList.remove('hidden');
+
+            const roleBadge = document.getElementById('active-role-badge');
+            const roleText = document.getElementById('active-role-text');
+            const authBtn = document.getElementById('header-auth-btn');
+
+            if (viewName === 'landing' || !currentSession) {
+                roleBadge.classList.add('hidden');
+                roleBadge.classList.remove('flex');
+                authBtn.innerHTML = `<i class="fa-solid fa-lock"></i><span>Tizimga kirish</span>`;
+                authBtn.onclick = () => openLoginModal('teacher');
+            } else {
+                roleBadge.classList.remove('hidden');
+                roleBadge.classList.add('flex');
+                roleText.textContent = `${currentSession.user.name} (${currentSession.role === 'teacher' ? 'O‘qituvchi' : 'O‘quvchi'})`;
+                authBtn.innerHTML = `<i class="fa-solid fa-right-from-bracket"></i><span>Chiqish</span>`;
+                authBtn.onclick = logoutUser;
+            }
+
+            if (viewName === 'teacher') renderTeacherDashboard();
+            if (viewName === 'student') renderStudentDashboard();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function logoutUser() {
+            currentSession = null;
+            pendingAuth = null;
+            switchView('landing');
+            showToast('Tizimdan xavfsiz chiqildi', 'info');
+        }
+
+        function openLoginModal(defaultRole = 'teacher') {
+            const modal = document.getElementById('login-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            backToStep1();
+            selectLoginTab(defaultRole);
+        }
+
+        function closeLoginModal() {
+            const modal = document.getElementById('login-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            pendingAuth = null;
+        }
+
+        function selectLoginTab(role) {
+            selectedLoginRole = role;
+            const tBtn = document.getElementById('tab-role-teacher');
+            const sBtn = document.getElementById('tab-role-student');
+
+            document.getElementById('login-error-box').classList.add('hidden');
+            document.getElementById('login-username').value = '';
+            document.getElementById('login-password').value = '';
+
+            if (role === 'teacher') {
+                tBtn.className = "py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition-all";
+                sBtn.className = "py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-400 transition-all";
+            } else {
+                sBtn.className = "py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition-all";
+                tBtn.className = "py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-400 transition-all";
+            }
+
+            renderDemoCredentials(role);
+        }
+
+        function renderDemoCredentials(role) {
+            const list = document.getElementById('demo-credentials-list');
+            if (role === 'teacher') {
+                list.innerHTML = appState.teachers.map(t => `
+                    <button type="button" onclick="fillCredentials('${t.login}', '${t.password}')" class="w-full text-left px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 border border-slate-200/70 dark:border-slate-700/70 flex items-center justify-between transition-colors">
+                        <span class="font-semibold text-slate-700 dark:text-slate-200">${t.name}</span>
+                        <span class="font-mono text-[11px] text-indigo-600 dark:text-indigo-400">${t.login} / ${t.password}</span>
+                    </button>
+                `).join('');
+            } else {
+                list.innerHTML = appState.students.map(s => `
+                    <button type="button" onclick="fillCredentials('${s.login}', '${s.password}')" class="w-full text-left px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 border border-slate-200/70 dark:border-slate-700/70 flex items-center justify-between transition-colors">
+                        <span class="font-semibold text-slate-700 dark:text-slate-200 truncate mr-2">${s.name} <span class="text-[10px] text-slate-400">(${s.group})</span></span>
+                        <span class="font-mono text-[11px] text-indigo-600 dark:text-indigo-400 shrink-0">${s.login} / ${s.password}</span>
+                    </button>
+                `).join('');
+            }
+        }
+
+        function fillCredentials(login, password) {
+            document.getElementById('login-username').value = login;
+            document.getElementById('login-password').value = password;
+            document.getElementById('login-error-box').classList.add('hidden');
+        }
+
+        function togglePasswordVisibility() {
+            const inp = document.getElementById('login-password');
+            const icon = document.getElementById('password-eye-icon');
+            if (inp.type === 'password') {
+                inp.type = 'text';
+                icon.className = 'fa-solid fa-eye-slash text-xs text-indigo-500';
+            } else {
+                inp.type = 'password';
+                icon.className = 'fa-solid fa-eye text-xs';
+            }
+        }
+
+        // STEP 1 VALIDATION: CHECK LOGIN & PASSWORD
+        function handleStep1Submit(e) {
+            e.preventDefault();
+            const loginVal = document.getElementById('login-username').value.trim().toLowerCase();
+            const passVal = document.getElementById('login-password').value.trim();
+            const errorBox = document.getElementById('login-error-box');
+            const errorText = document.getElementById('login-error-text');
+            const modalCard = document.getElementById('login-modal-card');
+
+            let matchedUser = null;
+            if (selectedLoginRole === 'teacher') {
+                matchedUser = appState.teachers.find(t => t.login.toLowerCase() === loginVal && t.password === passVal);
+            } else {
+                matchedUser = appState.students.find(s => s.login.toLowerCase() === loginVal && s.password === passVal);
+            }
+
+            if (!matchedUser) {
+                errorText.textContent = selectedLoginRole === 'teacher'
+                    ? "O‘qituvchi logini yoki paroli noto‘g‘ri! Ro‘yxatdan tekshiring."
+                    : "O‘quvchi logini yoki paroli noto‘g‘ri! Ro‘yxatdan tekshiring.";
+                errorBox.classList.remove('hidden');
+                modalCard.classList.remove('animate-shake');
+                void modalCard.offsetWidth;
+                modalCard.classList.add('animate-shake');
+                return;
+            }
+
+            // Generate 4-digit Identity Verification OTP
+            const otp = String(Math.floor(1000 + Math.random() * 9000));
+            pendingAuth = {
+                role: selectedLoginRole,
+                user: matchedUser,
+                otp: otp
+            };
+
+            // Move to Step 2 (Identity Verification)
+            document.getElementById('auth-step-1').classList.add('hidden');
+            document.getElementById('auth-step-2').classList.remove('hidden');
+            document.getElementById('verify-error-box').classList.add('hidden');
+            document.getElementById('verify-user-fullname').textContent = matchedUser.name;
+            document.getElementById('simulated-otp-display').textContent = otp;
+            document.getElementById('otp-code-input').value = '';
+            document.getElementById('otp-code-input').focus();
+
+            showToast(`Telegram/SMS xabari: Tasdiqlash kodingiz — ${otp}`, 'sms', 5000);
+        }
+
+        function regenerateOtpCode() {
+            if (!pendingAuth) return;
+            const newOtp = String(Math.floor(1000 + Math.random() * 9000));
+            pendingAuth.otp = newOtp;
+            document.getElementById('simulated-otp-display').textContent = newOtp;
+            document.getElementById('otp-code-input').value = '';
+            document.getElementById('verify-error-box').classList.add('hidden');
+            showToast(`Yangi tasdiqlash kodi yuborildi: ${newOtp}`, 'sms', 4500);
+        }
+
+        function backToStep1() {
+            document.getElementById('auth-step-2').classList.add('hidden');
+            document.getElementById('auth-step-1').classList.remove('hidden');
+            document.getElementById('login-error-box').classList.add('hidden');
+        }
+
+        // STEP 2 VALIDATION: IDENTITY VERIFICATION CODE
+        function handleStep2Verify(e) {
+            e.preventDefault();
+            if (!pendingAuth) return;
+
+            const enteredOtp = document.getElementById('otp-code-input').value.trim();
+            const verifyErr = document.getElementById('verify-error-box');
+            const modalCard = document.getElementById('login-modal-card');
+
+            if (enteredOtp !== pendingAuth.otp) {
+                verifyErr.classList.remove('hidden');
+                modalCard.classList.remove('animate-shake');
+                void modalCard.offsetWidth;
+                modalCard.classList.add('animate-shake');
+                return;
+            }
+
+            // Authentication & Identity Verification Complete!
+            currentSession = {
+                role: pendingAuth.role,
+                user: pendingAuth.user
+            };
+            const targetRole = pendingAuth.role;
+            const userName = pendingAuth.user.name;
+            pendingAuth = null;
+
+            closeLoginModal();
+            switchView(targetRole);
+            showToast(`Shaxs tasdiqlandi! Xush kelibsiz, ${userName}`, 'success');
+        }
+
+        // 6. RENDER LANDING COURSES
+        function renderCourses() {
+            const grid = document.getElementById('courses-grid');
+            grid.innerHTML = programmingDirections.map(course => `
+                <div class="group p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 hover:border-indigo-500/50 dark:hover:border-indigo-500/50 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${course.color} text-white flex items-center justify-center text-xl shadow-md group-hover:scale-105 transition-transform">
+                                <i class="${course.icon}"></i>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-bold">
+                                ${course.duration}
+                            </span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-1.5">
+                            ${course.title}
+                        </h3>
+                        <p class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 mb-3">
+                            ${course.stack}
+                        </p>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            ${course.desc}
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                        <span class="text-[11px] font-medium text-slate-400">${course.level}</span>
+                        <button onclick="openLoginModal('student')" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1">
+                            <span>Kabinetga kirish</span>
+                            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 7. TEACHER DASHBOARD FUNCTIONS
+        function renderTeacherDashboard() {
+            if (!currentSession || currentSession.role !== 'teacher') return;
+
+            document.getElementById('teacher-welcome-name').textContent = `Xush kelibsiz, ${currentSession.user.name}!`;
+            document.getElementById('teacher-specialty').textContent = currentSession.user.specialty;
+
+            const today = new Date();
+            document.getElementById('teacher-current-date').textContent = today.toLocaleDateString('uz-UZ', { day: 'numeric', month: 'long', year: 'numeric' });
+            
+            const nextDate = new Date(today.getTime() + 3 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+            const hwDeadlineInput = document.getElementById('hw-deadline');
+            if (!hwDeadlineInput.value) hwDeadlineInput.value = nextDate;
+
+            updateTeacherStats();
+            renderTeacherStudents();
+            renderTeacherHomeworks();
+        }
+
+        function updateTeacherStats() {
+            const total = appState.students.length;
+            const paidCount = appState.students.filter(s => s.paid).length;
+            const unpaidCount = total - paidCount;
+            const presentCount = appState.students.filter(s => s.attendance === 'keldi').length;
+            const absentCount = appState.students.filter(s => s.attendance === 'kelmadi').length;
+            const attRate = total > 0 ? Math.round((presentCount / total) * 100) : 0;
+
+            document.getElementById('stat-total-students').textContent = `${total} nafar`;
+            document.getElementById('stat-attendance-rate').textContent = `${attRate}%`;
+            document.getElementById('stat-attendance-detail').textContent = `${presentCount} keldi / ${absentCount} kelmadi`;
+            document.getElementById('stat-paid-count').textContent = `${paidCount} nafar`;
+            document.getElementById('stat-unpaid-count').textContent = `${unpaidCount} nafar`;
+        }
+
+        function renderTeacherStudents() {
+            const search = document.getElementById('teacher-search-input').value.toLowerCase();
+            const groupFilter = document.getElementById('teacher-group-filter').value;
+            const paymentFilter = document.getElementById('teacher-payment-filter').value;
+
+            const filtered = appState.students.filter(stu => {
+                const matchName = stu.name.toLowerCase().includes(search) || stu.login.toLowerCase().includes(search);
+                const matchGroup = groupFilter === 'ALL' || stu.group === groupFilter;
+                const matchPayment = paymentFilter === 'ALL' || (paymentFilter === 'PAID' && stu.paid) || (paymentFilter === 'UNPAID' && !stu.paid);
+                return matchName && matchGroup && matchPayment;
+            });
+
+            const container = document.getElementById('teacher-students-list');
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center text-slate-500">
+                        <i class="fa-solid fa-user-slash text-2xl mb-2"></i>
+                        <p class="text-sm font-medium">Ushbu filtr bo‘yicha o‘quvchilar topilmadi.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(stu => {
+                const cardBorderClass = stu.paid
+                    ? 'border-emerald-200/90 dark:border-emerald-800/70 bg-white dark:bg-slate-900'
+                    : 'border-rose-300 dark:border-rose-800/80 bg-rose-50/30 dark:bg-rose-950/20';
+
+                const paymentBadge = stu.paid
+                    ? `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>To‘langan
+                       </span>`
+                    : `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800">
+                        <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>To‘lanmagan
+                       </span>`;
+
+                return `
+                <div class="p-4 sm:p-5 rounded-2xl border ${cardBorderClass} shadow-sm transition-all">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-11 h-11 rounded-xl ${stu.paid ? 'bg-emerald-600' : 'bg-rose-600'} text-white font-display font-bold text-base flex items-center justify-center shrink-0">
+                                ${stu.name.charAt(0)}
+                            </div>
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">${stu.name}</h3>
+                                    <span class="px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 text-[11px] font-bold">
+                                        ${stu.group}
+                                    </span>
+                                    <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-mono text-[10px]">
+                                        @${stu.login}
+                                    </span>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-3 text-xs text-slate-500 dark:text-slate-400 mt-1">
+                                    <span>${stu.direction}</span>
+                                    <span>•</span>
+                                    <span class="font-bold text-amber-500"><i class="fa-solid fa-star mr-1"></i>${stu.xp} XP</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between lg:justify-end gap-2.5 pt-3 lg:pt-0 border-t lg:border-t-0 border-slate-100 dark:border-slate-800">
+                            ${paymentBadge}
+                            <button onclick="toggleStudentPayment(${stu.id})" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors ${stu.paid ? 'bg-slate-100 dark:bg-slate-800 hover:bg-rose-100 dark:hover:bg-rose-950 text-slate-700 dark:text-slate-300 hover:text-rose-700' : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm'}">
+                                ${stu.paid ? 'To‘lanmagan qilish' : 'To‘lovni tasdiqlash'}
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <span class="text-xs font-semibold text-slate-500 mr-1">Davomat:</span>
+                            <button onclick="setAttendance(${stu.id}, 'keldi')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${stu.attendance === 'keldi' ? 'bg-emerald-600 text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-emerald-50'}">
+                                <i class="fa-solid fa-check mr-1"></i>Keldi
+                            </button>
+                            <button onclick="setAttendance(${stu.id}, 'kelmadi')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${stu.attendance === 'kelmadi' ? 'bg-rose-600 text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-rose-50'}">
+                                <i class="fa-solid fa-xmark mr-1"></i>Kelmadi
+                            </button>
+                            <button onclick="setAttendance(${stu.id}, 'sababli')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${stu.attendance === 'sababli' ? 'bg-amber-500 text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-amber-50'}">
+                                <i class="fa-solid fa-clock mr-1"></i>Sababli
+                            </button>
+                        </div>
+
+                        <div class="flex items-center gap-1.5">
+                            <button onclick="changeStudentXP(${stu.id}, -25)" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-bold hover:bg-rose-100 hover:text-rose-600 transition-colors">
+                                -25 XP
+                            </button>
+                            <button onclick="changeStudentXP(${stu.id}, 50)" class="px-2.5 py-1.5 rounded-lg bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 text-amber-700 dark:text-amber-300 text-xs font-bold hover:bg-amber-100 transition-colors">
+                                +50 XP Faollik
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        function setAttendance(studentId, status) {
+            const student = appState.students.find(s => s.id === studentId);
+            if (!student) return;
+            student.attendance = status;
+            student.history[student.history.length - 1] = status;
+            const presentDays = student.history.filter(h => h === 'keldi').length;
+            student.attendanceRate = Math.round((presentDays / student.history.length) * 100);
+            
+            saveState();
+            updateTeacherStats();
+            renderTeacherStudents();
+            
+            const labels = { keldi: 'Keldi (Yashil)', kelmadi: 'Kelmadi (Qizil)', sababli: 'Sababli (Sariq)' };
+            showToast(`${student.name}: davomat "${labels[status]}" etib belgilandi`, status === 'keldi' ? 'success' : 'info');
+        }
+
+        function toggleStudentPayment(studentId) {
+            const student = appState.students.find(s => s.id === studentId);
+            if (!student) return;
+            student.paid = !student.paid;
+            saveState();
+            updateTeacherStats();
+            renderTeacherStudents();
+            showToast(
+                student.paid
+                    ? `${student.name} oylik to‘lovi TASDIQLANDI (Yashil)`
+                    : `${student.name} to‘lov holati TO‘LANMAGAN (Qizil) qilib o‘zgartirildi`,
+                student.paid ? 'success' : 'danger'
+            );
+        }
+
+        function changeStudentXP(studentId, delta) {
+            const student = appState.students.find(s => s.id === studentId);
+            if (!student) return;
+            student.xp = Math.max(0, student.xp + delta);
+            saveState();
+            renderTeacherStudents();
+            showToast(`${student.name}: ${delta > 0 ? '+' + delta : delta} XP yangilandi`, delta > 0 ? 'success' : 'info');
+        }
+
+        function handleAddHomework(e) {
+            e.preventDefault();
+            const group = document.getElementById('hw-group').value;
+            const title = document.getElementById('hw-title').value.trim();
+            const desc = document.getElementById('hw-desc').value.trim();
+            const deadline = document.getElementById('hw-deadline').value;
+
+            if (!title || !desc) return;
+
+            appState.homeworks.unshift({
+                id: Date.now(),
+                group,
+                title,
+                desc,
+                deadline,
+                completedBy: []
+            });
+
+            saveState();
+            document.getElementById('hw-title').value = '';
+            document.getElementById('hw-desc').value = '';
+            renderTeacherHomeworks();
+            showToast(`${group} guruhiga yangi uyga vazifa yuborildi!`, 'success');
+        }
+
+        function renderTeacherHomeworks() {
+            const list = document.getElementById('teacher-hw-list');
+            list.innerHTML = appState.homeworks.map(hw => `
+                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <span class="px-2 py-0.5 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-[10px] font-bold">
+                            ${hw.group}
+                        </span>
+                        <span class="text-[11px] text-slate-400"><i class="fa-regular fa-calendar mr-1"></i>${hw.deadline}</span>
+                    </div>
+                    <h4 class="font-bold text-xs sm:text-sm text-slate-800 dark:text-slate-100">${hw.title}</h4>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">${hw.desc}</p>
+                </div>
+            `).join('');
+        }
+
+        function openAddStudentModal() {
+            const modal = document.getElementById('add-student-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        function closeAddStudentModal() {
+            const modal = document.getElementById('add-student-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+        function handleAddStudent(e) {
+            e.preventDefault();
+            const name = document.getElementById('new-stu-name').value.trim();
+            const login = document.getElementById('new-stu-login').value.trim().toLowerCase();
+            const password = document.getElementById('new-stu-password').value.trim();
+            const [group, direction] = document.getElementById('new-stu-group').value.split('|');
+            const paid = document.getElementById('new-stu-paid').value === 'true';
+
+            if (appState.students.some(s => s.login.toLowerCase() === login)) {
+                showToast('Bu login band! Boshqa login kiriting.', 'danger');
+                return;
+            }
+
+            const newStudent = {
+                id: Date.now(),
+                name,
+                login,
+                password,
+                group,
+                direction,
+                mentor: currentSession ? currentSession.user.name : "Ustoz Ali Valiyev",
+                attendance: 'keldi',
+                paid,
+                xp: 500,
+                attendanceRate: 100,
+                history: ['keldi', 'keldi', 'keldi'],
+                modules: [
+                    { name: "1-modul: Asosiy tushunchalar", progress: 60 },
+                    { name: "2-modul: Amaliy loyihalar", progress: 15 }
+                ]
+            };
+
+            appState.students.unshift(newStudent);
+            saveState();
+            closeAddStudentModal();
+            document.getElementById('new-stu-name').value = '';
+            document.getElementById('new-stu-login').value = '';
+            updateTeacherStats();
+            renderTeacherStudents();
+            showToast(`${name} qo‘shildi! Login: ${login} / Parol: ${password}`, 'success', 4500);
+        }
+
+        // 8. STUDENT DASHBOARD FUNCTIONS (LOADS LOGGED-IN STUDENT ONLY)
+        function renderStudentDashboard() {
+            if (!currentSession || currentSession.role !== 'student') return;
+
+            // Always fetch latest synced version of the logged-in student from appState
+            const student = appState.students.find(s => s.id === currentSession.user.id) || currentSession.user;
+
+            document.getElementById('stu-session-login').textContent = `@${student.login}`;
+            document.getElementById('stu-avatar').textContent = student.name.charAt(0);
+            document.getElementById('stu-group-badge').textContent = student.group;
+            document.getElementById('stu-login-tag').textContent = `@${student.login}`;
+            document.getElementById('stu-name').textContent = student.name;
+            document.getElementById('stu-direction').textContent = student.direction;
+            document.getElementById('stu-mentor-name').textContent = student.mentor || "Ustoz Ali Valiyev";
+            document.getElementById('stu-xp').textContent = `${student.xp} XP`;
+
+            // Payment Status Card (Green vs Red)
+            const payCard = document.getElementById('stu-payment-card');
+            const payTitle = document.getElementById('stu-payment-title');
+            const payIcon = document.getElementById('stu-payment-icon');
+            const payDesc = document.getElementById('stu-payment-desc');
+
+            if (student.paid) {
+                payCard.className = "p-6 rounded-2xl border border-emerald-300 dark:border-emerald-800 bg-emerald-50/90 dark:bg-emerald-950/40 text-emerald-950 dark:text-emerald-100 shadow-sm flex flex-col justify-between transition-colors";
+                payTitle.textContent = "To‘langan ✅";
+                payIcon.className = "w-12 h-12 rounded-2xl bg-emerald-500 text-white flex items-center justify-center text-xl shrink-0 shadow-md shadow-emerald-500/30";
+                payIcon.innerHTML = `<i class="fa-solid fa-check"></i>`;
+                payDesc.textContent = "Joriy oy uchun to‘lov tasdiqlangan. Darslarga kirish ruxsati faol.";
+            } else {
+                payCard.className = "p-6 rounded-2xl border border-rose-300 dark:border-rose-800 bg-rose-50/90 dark:bg-rose-950/40 text-rose-950 dark:text-rose-100 shadow-sm flex flex-col justify-between transition-colors";
+                payTitle.textContent = "To‘lanmagan ❌";
+                payIcon.className = "w-12 h-12 rounded-2xl bg-rose-500 text-white flex items-center justify-center text-xl shrink-0 shadow-md shadow-rose-500/30";
+                payIcon.innerHTML = `<i class="fa-solid fa-exclamation"></i>`;
+                payDesc.textContent = "Oylik kurs to‘lovi amalga oshirilmagan. Iltimos, to‘lovni o‘z vaqtida bajaring.";
+            }
+
+            // Attendance Card
+            document.getElementById('stu-att-percent').textContent = `${student.attendanceRate}%`;
+            const todayBadge = document.getElementById('stu-today-att-badge');
+            const attStyles = {
+                keldi: { text: "Bugun: Keldi", cls: "bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300" },
+                kelmadi: { text: "Bugun: Kelmadi", cls: "bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300" },
+                sababli: { text: "Bugun: Sababli", cls: "bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300" }
+            };
+            todayBadge.textContent = attStyles[student.attendance].text;
+            todayBadge.className = `px-2.5 py-0.5 rounded-full text-xs font-bold ${attStyles[student.attendance].cls}`;
+
+            const historyContainer = document.getElementById('stu-att-history');
+            historyContainer.innerHTML = student.history.map((item, idx) => {
+                const badgeMap = {
+                    keldi: 'bg-emerald-500 text-white',
+                    kelmadi: 'bg-rose-500 text-white',
+                    sababli: 'bg-amber-500 text-white'
+                };
+                const labelMap = { keldi: 'Keldi', kelmadi: 'Kelmadi', sababli: 'Sababli' };
+                return `<span class="px-2.5 py-1 rounded-lg text-[11px] font-bold ${badgeMap[item]}">${idx + 1}-dars: ${labelMap[item]}</span>`;
+            }).join('');
+
+            // Modules Progress
+            const avgProgress = Math.round(student.modules.reduce((acc, m) => acc + m.progress, 0) / student.modules.length);
+            document.getElementById('stu-overall-progress-badge').textContent = `Umumiy: ${avgProgress}%`;
+
+            document.getElementById('stu-modules-progress').innerHTML = student.modules.map(mod => `
+                <div>
+                    <div class="flex justify-between text-xs sm:text-sm font-semibold mb-1.5">
+                        <span>${mod.name}</span>
+                        <span class="text-indigo-600 dark:text-indigo-400">${mod.progress}%</span>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                        <div class="h-full rounded-full bg-gradient-to-r from-indigo-500 to-purple-600 transition-all duration-500" style="width: ${mod.progress}%"></div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Weekly Schedule
+            const schedules = [
+                { day: "Dushanba", time: "15:00 – 17:00", room: "3-xona (Lab)" },
+                { day: "Chorshanba", time: "15:00 – 17:00", room: "3-xona (Lab)" },
+                { day: "Juma", time: "15:00 – 17:00", room: "3-xona (Amaliyot)" },
+                { day: "Shanba", time: "14:00 – 16:00", room: "Coworking Support" }
+            ];
+            document.getElementById('stu-schedule-list').innerHTML = schedules.map(sch => `
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 flex items-center justify-between">
+                    <div>
+                        <div class="font-bold text-xs sm:text-sm">${sch.day}</div>
+                        <div class="text-[11px] text-slate-500 dark:text-slate-400">${sch.room}</div>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 text-xs font-bold">
+                        ${sch.time}
+                    </span>
+                </div>
+            `).join('');
+
+            // Student Homeworks
+            const groupHws = appState.homeworks.filter(hw => hw.group === student.group);
+            document.getElementById('stu-hw-count').textContent = `${groupHws.length} ta vazifa`;
+
+            const hwContainer = document.getElementById('stu-homeworks-list');
+            if (groupHws.length === 0) {
+                hwContainer.innerHTML = `<p class="text-sm text-slate-500 py-4 text-center">Hozircha guruhingiz uchun uy vazifasi yo‘q.</p>`;
+            } else {
+                hwContainer.innerHTML = groupHws.map(hw => {
+                    const isDone = hw.completedBy.includes(student.id);
+                    return `
+                    <div class="p-4 rounded-xl border ${isDone ? 'border-emerald-200 dark:border-emerald-800/60 bg-emerald-50/40 dark:bg-emerald-950/20' : 'border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="text-xs font-bold ${isDone ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}">
+                                    ${isDone ? '✓ Bajarilgan' : '⏳ Jarayonda'}
+                                </span>
+                                <span class="text-xs text-slate-400">• Muddat: ${hw.deadline}</span>
+                            </div>
+                            <h3 class="font-bold text-sm sm:text-base">${hw.title}</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">${hw.desc}</p>
+                        </div>
+                        <button onclick="toggleStudentHomework(${hw.id}, ${student.id})" class="px-4 py-2 rounded-xl text-xs font-bold shrink-0 transition-all ${isDone ? 'bg-emerald-600 text-white' : 'bg-indigo-600 hover:bg-indigo-700 text-white'}">
+                            ${isDone ? 'Bajarildi ✓' : 'Bajarildi deb belgilash'}
+                        </button>
+                    </div>
+                    `;
+                }).join('');
+            }
+
+            // Study Materials
+            const materials = [
+                { title: "Toza Kod (Clean Code) Qo‘llanmasi", type: "PDF • 4.2 MB", icon: "fa-file-pdf text-rose-500" },
+                { title: "Git va GitHub Bilan Ishlash", type: "Video dars • 45 daq", icon: "fa-circle-play text-indigo-500" },
+                { title: "Algoritmlar va Intervyu Savollari", type: "Cheat-Sheet", icon: "fa-file-code text-emerald-500" }
+            ];
+            document.getElementById('stu-materials-list').innerHTML = materials.map(mat => `
+                <div onclick="showToast('${mat.title} ochildi!', 'info')" class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 border border-slate-200/70 dark:border-slate-700/70 cursor-pointer transition-colors flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid ${mat.icon} text-lg"></i>
+                        <div>
+                            <div class="font-bold text-xs sm:text-sm">${mat.title}</div>
+                            <div class="text-[11px] text-slate-400">${mat.type}</div>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-download text-slate-400 text-xs"></i>
+                </div>
+            `).join('');
+        }
+
+        function toggleStudentHomework(hwId, studentId) {
+            const hw = appState.homeworks.find(h => h.id === hwId);
+            const student = appState.students.find(s => s.id === studentId);
+            if (!hw || !student) return;
+
+            const idx = hw.completedBy.indexOf(studentId);
+            if (idx === -1) {
+                hw.completedBy.push(studentId);
+                student.xp += 100;
+                showToast('Vazifa bajarildi! +100 XP qo‘shildi', 'success');
+            } else {
+                hw.completedBy.splice(idx, 1);
+                student.xp = Math.max(0, student.xp - 100);
+                showToast('Vazifa holati qaytarildi', 'info');
+            }
+            saveState();
+            renderStudentDashboard();
+        }
+
+        // INITIALIZE ON LOAD
+        window.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            renderCourses();
+        });
+    </script>
+</body>
+</html>
